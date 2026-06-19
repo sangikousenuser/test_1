@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 産技祭 公式Webサイト - 妖怪×宴×技術</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            water: '#06b6d4', // 淡い水色 (Cyan-500)
+                            waterLight: '#e0f7fa', // 非常に淡い水色
+                            purple: '#8b5cf6', // 淡い紫 (Purple-500)
+                            purpleLight: '#f3e8ff', // 非常に淡い紫
+                            dark: '#0f172a', // 深いスレート
+                            lightBg: '#fafafd', // 透明感のある白ベース
+                            toriiRed: '#dc2626', // 普通の鮮やかな赤 (Red-600)
+                            toriiRedDark: '#b91c1c' // 少し深みのある赤 (Red-700)
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '"Noto Sans JP"', 'sans-serif'],
+                        serif: ['"Noto Serif JP"', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Noto Serif JP, Noto Sans JP, Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Serif+JP:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .glass-nav {
+            background: rgba(250, 250, 253, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .text-glow-yokai {
+            text-shadow: 0 0 20px rgba(139, 92, 246, 0.25), 0 0 40px rgba(6, 182, 212, 0.15);
+        }
+        .bg-gradient-hero {
+            background:
+                radial-gradient(circle at 30% 40%, rgba(224, 247, 252, 0.6) 0%, transparent 40%),
+                radial-gradient(circle at 70% 60%, rgba(243, 232, 255, 0.5) 0%, transparent 50%),
+                radial-gradient(circle at center, rgba(255, 255, 255, 1) 0%, rgba(250, 250, 253, 1) 100%);
+        }
+        .kasumi-blur {
+            filter: blur(40px);
+            opacity: 0.6;
+            mix-blend-mode: multiply;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        /* ==========================================
+           鳥居くぐり抜けアニメーション（サイズ拡大版）
+           ========================================== --> */
+        .perspective-container {
+            perspective: 1000px;
+            perspective-origin: center 50%;
+        }
+        .torii-gate-wrap {
+            transform-style: preserve-3d;
+            animation: toriiKuguri 3.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes toriiKuguri {
+            0% {
+                /* 初期サイズを少し大きめにして存在感をアップ */
+                transform: translateZ(-200px) translateY(15px);
+                opacity: 0;
+                filter: blur(2px);
+            }
+            20% {
+                opacity: 1;
+                filter: blur(0px);
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                /* 文字の外側をダイナミックにすり抜けるように手前へ大拡大 */
+                transform: translateZ(1100px) translateY(30px);
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        .hero-main-content {
+            animation: contentReveal 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+        @keyframes contentReveal {
+            0% {
+                transform: scale(0.96) translateY(5px);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-brand-lightBg font-sans text-slate-800 selection:bg-brand-waterLight selection:text-brand-purple">
+
+    <!-- ==========================================
+       HEADER (ナビゲーション)
+       ========================================== -->
+    <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-slate-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-water to-brand-purple flex items-center justify-center text-white shadow-md shadow-brand-water/10 group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-ghost text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-serif font-black text-xl tracking-wider text-slate-900 group-hover:text-brand-purple transition-colors">2026 産技祭</span>
+                    <span class="block text-[10px] font-sans tracking-widest text-slate-400 font-bold">OFFICIAL SITE</span>
+                </div>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-8 font-medium text-sm text-slate-600">
+                <a href="#about" class="hover:text-brand-purple transition-colors">About</a>
+                <a href="#news" class="hover:text-brand-purple transition-colors">お知らせ</a>
+                <a href="#schedule" class="hover:text-brand-purple transition-colors">企画・スケジュール</a>
+                <a href="#floor-map" class="hover:text-brand-purple transition-colors"><i class="fa-solid fa-map-location-dot text-brand-water mr-1"></i>フロアマップ</a>
+                <a href="#access" class="hover:text-brand-purple transition-colors">アクセス・注意事項</a>
+            </nav>
+
+            <div class="hidden lg:flex items-center gap-6">
+                <div class="flex items-center gap-3 border-r border-slate-200 pr-4 text-xs font-bold">
+                    <a href="#login" class="text-slate-600 hover:text-brand-purple transition-colors py-2 px-3">Log In</a>
+                    <a href="#signup" class="bg-brand-purpleLight text-brand-purple hover:bg-brand-purple hover:text-white transition-all py-2 px-4 rounded-full">Sign Up</a>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <a href="https://twitter.com" target="_blank" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-brand-waterLight hover:text-brand-water flex items-center justify-center text-slate-600 transition-all">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-brand-purpleLight hover:text-brand-purple flex items-center justify-center text-slate-600 transition-all">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+                </div>
+
+                <a href="#schedule" class="px-5 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white text-xs font-bold tracking-wider transition-all shadow-lg shadow-slate-950/10">
+                    企画を検索 <i class="fa-solid fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+
+            <div class="flex lg:hidden items-center gap-2">
+                <a href="#login" class="text-[11px] font-bold text-brand-purple bg-brand-purpleLight px-3 py-2 rounded-full transition-all active:scale-95">
+                    <i class="fa-solid fa-right-to-bracket mr-1"></i>Log In
+                </a>
+
+                <button id="menu-btn" class="w-10 h-10 flex flex-col justify-center items-center gap-1.5 focus:outline-none bg-slate-50 rounded-full border border-slate-100">
+                    <span class="w-5 h-0.5 bg-slate-800 rounded-full transition-all duration-300" id="bar1"></span>
+                    <span class="w-5 h-0.5 bg-slate-800 rounded-full transition-all duration-300" id="bar2"></span>
+                    <span class="w-5 h-0.5 bg-slate-800 rounded-full transition-all duration-300" id="bar3"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- モバイル用展開メニュー -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-brand-lightBg/95 backdrop-blur-md border-b border-slate-100 absolute w-full left-0 px-6 py-8 flex flex-col gap-6 shadow-xl shadow-slate-200/50">
+            <a href="#about" class="mobile-link text-lg font-bold text-slate-800 hover:text-brand-purple">About</a>
+            <a href="#news" class="mobile-link text-lg font-bold text-slate-800 hover:text-brand-purple">お知らせ</a>
+            <a href="#schedule" class="mobile-link text-lg font-bold text-slate-800 hover:text-brand-purple">企画・スケジュール</a>
+            <a href="#floor-map" class="mobile-link text-lg font-bold text-slate-800 hover:text-brand-purple"><i class="fa-solid fa-map-location-dot text-brand-water mr-2"></i>フロアマップ</a>
+            <a href="#access" class="mobile-link text-lg font-bold text-slate-800 hover:text-brand-purple">アクセス・注意事項</a>
+            <hr class="border-slate-100">
+
+            <div class="space-y-3">
+                <span class="block text-[11px] font-bold text-slate-400 tracking-wider">MY PAGE</span>
+                <div class="grid grid-cols-2 gap-3">
+                    <a href="#login" class="mobile-link text-center font-bold text-sm text-slate-700 bg-slate-100 py-3 rounded-xl">Log In</a>
+                    <a href="#signup" class="mobile-link text-center font-bold text-sm text-white bg-gradient-to-r from-brand-water to-brand-purple py-3 rounded-xl shadow-sm">Sign Up</a>
+                </div>
+            </div>
+
+            <hr class="border-slate-100">
+            <div class="flex items-center gap-4">
+                <a href="https://twitter.com" target="_blank" class="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-slate-600"><i class="fa-brands fa-x-twitter text-lg"></i></a>
+                <a href="https://instagram.com" target="_blank" class="w-11 h-11 rounded-full bg-slate-100 flex items-center justify-center text-slate-600"><i class="fa-brands fa-instagram text-lg"></i></a>
+                <a href="#schedule" class="mobile-link ml-auto px-6 py-3 rounded-full bg-slate-950 text-white font-bold text-sm">企画を検索</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==========================================
+       HERO (ファーストビュー)
+       ========================================== -->
+    <section class="relative pt-36 lg:pt-44 pb-28 overflow-hidden bg-gradient-hero perspective-container">
+        <div class="absolute top-1/4 left-1/4 w-80 h-40 bg-brand-water/10 rounded-full kasumi-blur rotate-12 pointer-events-none"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-48 bg-brand-purple/10 rounded-full kasumi-blur -rotate-12 pointer-events-none"></div>
+
+        <!-- サイズを一回り大きくし、存在感を強めた朱色の鳥居 -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
+            <div class="torii-gate-wrap w-64 h-64 sm:w-80 sm:h-80 relative flex flex-col justify-between">
+                <!-- 笠木・島木 -->
+                <div class="w-full h-5 sm:h-6 bg-brand-toriiRed border-b border-brand-toriiRedDark rounded-t-sm shadow-md relative">
+                    <div class="absolute -bottom-1 left-2 right-2 h-1 bg-black/10"></div>
+                </div>
+                <!-- 貫 -->
+                <div class="w-[88%] h-2.5 sm:h-3 bg-brand-toriiRed mx-auto -mt-24 rounded-sm shadow-sm"></div>
+                <!-- 左右の柱 -->
+                <div class="absolute inset-x-0 bottom-0 top-4 sm:top-5 flex justify-between px-8 sm:px-11 -z-10">
+                    <div class="w-3 sm:w-4 h-full bg-gradient-to-b from-brand-toriiRed to-brand-toriiRedDark rounded-b-sm shadow-sm origin-top transform -rotate-[1deg]"></div>
+                    <div class="w-3 sm:w-4 h-full bg-gradient-to-b from-brand-toriiRed to-brand-toriiRedDark rounded-b-sm shadow-sm origin-top transform rotate-[1deg]"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- メインコンテンツ -->
+        <div class="max-w-4xl mx-auto px-6 text-center space-y-10 relative z-10 hero-main-content">
+            <div class="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/90 border border-slate-200/60 shadow-sm text-slate-600 text-xs font-medium tracking-wide">
+                <span class="text-brand-purple">◆</span>
+                <span>2026年10月31日(土)・11月1日(日) 開催</span>
+                <span class="text-brand-water">◆</span>
+            </div>
+
+            <div class="space-y-4">
+                <h1 class="font-serif text-6xl sm:text-7xl lg:text-8xl font-black text-slate-900 tracking-widest leading-none">
+                    産技祭
+                </h1>
+                <p class="text-transparent bg-clip-text bg-gradient-to-r from-brand-water via-slate-700 to-brand-purple font-serif text-lg sm:text-2xl font-bold tracking-[0.3em] text-glow-yokai">
+                    文化の宴と百鬼夜行
+                </p>
+            </div>
+
+            <div class="bg-white/95 backdrop-blur-sm border border-slate-200/50 p-5 sm:p-6 rounded-2xl max-w-md mx-auto shadow-sm">
+                <span class="text-xs font-bold text-slate-400 block tracking-widest mb-3">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1 text-brand-purple"></i> 開宴まであと
+                </span>
+                <div class="grid grid-cols-4 gap-3 text-center" id="countdown" data-target="2026-10-31T09:00:00">
+                    <div class="bg-slate-50/50 p-3 rounded-xl border border-slate-100">
+                        <span class="block font-serif text-2xl sm:text-3xl font-black text-slate-800" id="days">--</span>
+                        <span class="text-[9px] text-slate-400 font-bold tracking-wider">DAYS</span>
+                    </div>
+                    <div class="bg-slate-50/50 p-3 rounded-xl border border-slate-100">
+                        <span class="block font-serif text-2xl sm:text-3xl font-black text-slate-800" id="hours">--</span>
+                        <span class="text-[9px] text-slate-400 font-bold tracking-wider">HOURS</span>
+                    </div>
+                    <div class="bg-slate-50/50 p-3 rounded-xl border border-slate-100">
+                        <span class="block font-serif text-2xl sm:text-3xl font-black text-slate-800" id="minutes">--</span>
+                        <span class="text-[9px] text-slate-400 font-bold tracking-wider">MINS</span>
+                    </div>
+                    <div class="bg-slate-50/50 p-3 rounded-xl border border-slate-100">
+                        <span class="block font-serif text-2xl sm:text-3xl font-black text-slate-800" id="seconds">--</span>
+                        <span class="text-[9px] text-slate-400 font-bold tracking-wider">SECS</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4 max-w-2xl mx-auto pt-4">
+                <a href="#schedule" onclick="switchMainTab('events')" class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-brand-water to-brand-purple hover:opacity-95 text-white rounded-full font-bold text-sm tracking-wider text-center transition-all shadow-md shadow-brand-purple/10">
+                    <i class="fa-solid fa-ghost mr-2"></i> 企画一覧を見る
+                </a>
+                <a href="#floor-map" class="w-full sm:w-auto px-8 py-4 bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 rounded-full font-bold text-sm tracking-wider text-center transition-all shadow-sm">
+                    <i class="fa-solid fa-map-location-dot mr-2 text-brand-water"></i> フロアマップ を確認
+                </a>
+                <a href="#schedule" onclick="switchMainTab('timetable')" class="w-full sm:w-auto px-8 py-4 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-full font-bold text-sm tracking-wider text-center transition-all">
+                    <i class="fa-solid fa-clock mr-2 text-brand-purple"></i> タイムテーブル
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent"></div>
+    </section>
+
+    <!-- ==========================================
+       ABOUTセクション
+       ========================================== -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-3xl mx-auto px-6 text-center space-y-6">
+            <div class="inline-flex items-center justify-center gap-1 px-3 py-1 rounded-full bg-brand-purpleLight text-brand-purple text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-star"></i> CONCEPT
+            </div>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">産技祭について</h2>
+            <p class="text-slate-600 text-base leading-relaxed pt-2">
+                今年の産技祭テーマは「妖怪 × 宴」。<br class="hidden sm:inline">
+                古来より語り継がれる奇妙で愛らしい妖怪たちの世界を、高専生ならではの最先端テクノロジーとあふれる創造力で現代に蘇らせます。和モダンに彩られたデジタルな宴を、心ゆくまでご堪能ください。
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       お知らせセクション (NEWS)
+       ========================================== -->
+    <section id="news" class="py-24 bg-brand-lightBg border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-1.5 text-brand-purple font-bold text-xs tracking-wider uppercase">
+                        <span class="w-4 h-0.5 bg-brand-purple"></span> NEW UPDATE
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">最新のお知らせ</h2>
+                    <p class="text-slate-500 text-sm">産技祭に関する最新情報をタイムリーにお届けします</p>
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs font-bold">
+                    <button onclick="filterNews('all')" class="news-filter-btn px-4 py-2 rounded-full bg-slate-900 text-white transition-all shadow-sm" data-category="all">すべて</button>
+                    <button onclick="filterNews('important')" class="news-filter-btn px-4 py-2 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-category="important"><i class="fa-solid fa-circle-exclamation text-rose-500 mr-1"></i>重要</button>
+                    <button onclick="filterNews('info')" class="news-filter-btn px-4 py-2 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-category="info">更新情報</button>
+                    <button onclick="filterNews('dayOf')" class="news-filter-btn px-4 py-2 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all" data-category="dayOf">当日案内</button>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8" id="news-grid">
+                <article class="news-card group bg-white rounded-2xl border border-slate-100 hover:border-brand-purple/20 p-6 transition-all duration-300 hover:shadow-lg hover:shadow-brand-purple/5" data-category="important">
+                    <div class="flex items-center justify-between gap-4 mb-4">
+                        <span class="px-3 py-1 rounded-full bg-rose-50 border border-rose-100 text-rose-600 text-[11px] font-bold">
+                            <i class="fa-solid fa-circle-exclamation mr-1"></i> 重要
+                        </span>
+                        <time class="text-xs font-semibold text-slate-400">2026.06.08</time>
+                    </div>
+                    <h3 class="text-slate-900 font-bold text-base leading-snug group-hover:text-brand-purple transition-colors mb-3">
+                        2026年度「産技祭」公式Webサイト初期公開のお知らせ
+                    </h3>
+                    <p class="text-slate-500 text-xs line-clamp-3 mb-4">
+                        更新担当の小澤・奥野・新山です。今年度の産技祭サイトを無事初期公開いたしました！今後、開催に向けて各クラスやクラブ団体の企画情報、タイムテーブル等を随時更新していきます。
+                    </p>
+                    <a href="#" class="text-xs font-bold text-brand-purple inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        詳しく見る <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                </article>
+
+                <article class="news-card group bg-white rounded-2xl border border-slate-100 hover:border-brand-water/20 p-6 transition-all duration-300 hover:shadow-lg hover:shadow-brand-water/5" data-category="info">
+                    <div class="flex items-center justify-between gap-4 mb-4">
+                        <span class="px-3 py-1 rounded-full bg-cyan-50 border border-cyan-100 text-cyan-600 text-[11px] font-bold">
+                            更新情報
+                        </span>
+                        <time class="text-xs font-semibold text-slate-400">2026.06.05</time>
+                    </div>
+                    <h3 class="text-slate-900 font-bold text-base leading-snug group-hover:text-brand-water transition-colors mb-3">
+                        今年度の協賛企業・団体様向け特設ページを公開
+                    </h3>
+                    <p class="text-slate-500 text-xs line-clamp-3 mb-4">
+                        産技祭の規模拡大とさらなる満足度向上のため、協賛募集窓口をオープンしました。ご検討中の企業様はぜひ専用フォームより詳細資料をご確認ください。
+                    </p>
+                    <a href="#" class="text-xs font-bold text-brand-water inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        詳しく見る <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                </article>
+
+                <article class="news-card group bg-white rounded-2xl border border-slate-100 hover:border-brand-purple/20 p-6 transition-all duration-300 hover:shadow-lg hover:shadow-brand-purple/5" data-category="dayOf">
+                    <div class="flex items-center justify-between gap-4 mb-4">
+                        <span class="px-3 py-1 rounded-full bg-violet-50 border border-violet-100 text-violet-600 text-[11px] font-bold">
+                            当日案内
+                        </span>
+                        <time class="text-xs font-semibold text-slate-400">2026.05.20</time>
+                    </div>
+                    <h3 class="text-slate-900 font-bold text-base leading-snug group-hover:text-brand-purple transition-colors mb-3">
+                        来場事前登録について（中学生・保護者の皆様へ）
+                    </h3>
+                    <p class="text-slate-500 text-xs line-clamp-3 mb-4">
+                        受験をご検討されている中学生およびその保護者の皆様を対象とした優先体験枠を用意。当日はスムーズな受付が可能です。登録開始までもうしばらくお待ちください。
+                    </p>
+                    <a href="#" class="text-xs font-bold text-brand-purple inline-flex items-center gap-1 group-hover:gap-2 transition-all">
+                        詳しく見る <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       企画・スケジュールセクション (EVENTS & SCHEDULE)
+       ========================================== -->
+    <section id="schedule" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-16">
+                <div class="inline-flex items-center justify-center gap-1 px-3 py-1 rounded-full bg-brand-purpleLight text-brand-purple text-xs font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-masks-theater"></i> SHOWCASE
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">企画 ＆ スケジュール</h2>
+                <p class="text-slate-500 text-sm">
+                    技術と宴が交わる注目企画と、二日間の時間割を確認して、当日を最高に楽しむ計画を立てましょう。
+                </p>
+
+                <div class="inline-flex p-1.5 rounded-full bg-slate-100 border border-slate-200 max-w-md mx-auto mt-6">
+                    <button onclick="switchMainTab('events')" id="tab-btn-events" class="px-6 py-2.5 rounded-full text-xs font-bold tracking-wider transition-all bg-white text-slate-800 shadow-sm">
+                        <i class="fa-solid fa-star mr-1"></i> 注目企画ピックアップ
+                    </button>
+                    <button onclick="switchMainTab('timetable')" id="tab-btn-timetable" class="px-6 py-2.5 rounded-full text-xs font-bold tracking-wider transition-all text-slate-600 hover:text-slate-800">
+                        <i class="fa-solid fa-calendar-days mr-1"></i> タイムテーブル
+                    </button>
+                </div>
+            </div>
+
+            <!-- 注目企画 -->
+            <div id="content-events" class="tab-content active space-y-12">
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-brand-lightBg rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 flex flex-col h-full">
+                        <div class="h-48 bg-white flex items-center justify-center relative">
+                            <i class="fa-solid fa-vr-cardboard text-5xl text-brand-water/30 animate-bounce" style="animation-duration: 3s;"></i>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-water text-white text-[11px] font-bold">
+                                体験型企画
+                            </span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-xs text-slate-400 font-bold">
+                                    <span><i class="fa-solid fa-location-dot text-brand-water mr-1"></i>A棟 2F 201教室</span>
+                                    <span><i class="fa-solid fa-fire text-amber-500 mr-1"></i> 混雑度：中</span>
+                                </div>
+                                <h3 class="font-serif text-lg font-bold text-slate-900">妖怪追跡バトル 2026 - 電脳百鬼夜行</h3>
+                                <p class="text-slate-500 text-xs line-clamp-3">
+                                    MR（複合現実）ゴーグルを装着して、校舎内に隠れ潜むお茶目な「妖怪たち」を捕獲する体験型シューティング。高専生の開発技術と和風のお祭り感が完全融合。
+                                </p>
+                            </div>
+                            <div class="pt-6 border-t border-slate-100/50 flex items-center justify-between">
+                                <span class="text-slate-400 text-xs font-bold"><i class="fa-regular fa-clock mr-1"></i>終日開催 (整理券有)</span>
+                                <a href="#" class="px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold transition-all hover:bg-slate-50">詳細を見る</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-lightBg rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 flex flex-col h-full">
+                        <div class="h-48 bg-white flex items-center justify-center relative">
+                            <i class="fa-solid fa-microchip text-5xl text-brand-purple/30 animate-pulse"></i>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-brand-purple text-white text-[11px] font-bold">
+                                技術展示
+                            </span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-xs text-slate-400 font-bold">
+                                    <span><i class="fa-solid fa-location-dot text-brand-purple mr-1"></i>体育館 メイン展示</span>
+                                    <span><i class="fa-solid fa-fire text-emerald-500 mr-1"></i> 混雑度：小</span>
+                                </div>
+                                <h3 class="font-serif text-lg font-bold text-slate-900">妖怪ネオン行灯と電子工学のセッション</h3>
+                                <p class="text-slate-500 text-xs line-clamp-3">
+                                    生徒たちが自作した、妖怪をモチーフとした和モダンな電子行灯。人の気配をセンサーが感知して、妖怪の吐息や音と共に美しく、かつ妖しく明滅します。
+                                </p>
+                            </div>
+                            <div class="pt-6 border-t border-slate-100/50 flex items-center justify-between">
+                                <span class="text-slate-400 text-xs font-bold"><i class="fa-regular fa-clock mr-1"></i>終日開催</span>
+                                <a href="#" class="px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold transition-all hover:bg-slate-50">詳細を見る</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-lightBg rounded-3xl border border-slate-100 overflow-hidden shadow-sm hover:shadow-xl hover:shadow-slate-200/50 transition-all duration-300 flex flex-col h-full">
+                        <div class="h-48 bg-white flex items-center justify-center relative">
+                            <i class="fa-solid fa-bowl-food text-5xl text-amber-500/30"></i>
+                            <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amber-500 text-white text-[11px] font-bold">
+                                飲食模擬店
+                            </span>
+                        </div>
+                        <div class="p-6 flex-grow flex flex-col justify-between">
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between text-xs text-slate-400 font-bold">
+                                    <span><i class="fa-solid fa-location-dot text-amber-500 mr-1"></i>校庭・ロータリーエリア</span>
+                                    <span><i class="fa-solid fa-fire text-rose-500 mr-1"></i> 混雑度：混雑</span>
+                                </div>
+                                <h3 class="font-serif text-lg font-bold text-slate-900">妖お茶処 - ネオン団子と特製ほうじ茶ラテ</h3>
+                                <p class="text-slate-500 text-xs line-clamp-3">
+                                    お祭りの宴に欠かせない、見た目も鮮やかで甘い和菓子とドリンク。淡いピンクや水色の「光るネオン風お団子」を淹れたてのお茶と共にお楽しみいただけます。
+                                </p>
+                            </div>
+                            <div class="pt-6 border-t border-slate-100/50 flex items-center justify-between">
+                                <span class="text-slate-400 text-xs font-bold"><i class="fa-regular fa-clock mr-1"></i>10:00 - 15:30</span>
+                                <a href="#" class="px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-600 text-xs font-bold transition-all hover:bg-slate-50">詳細を見る</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="text-center pt-4">
+                    <a href="#" class="inline-flex items-center gap-2 text-slate-800 hover:text-brand-purple font-bold text-sm tracking-wider group transition-all">
+                        すべての企画・出店をチェックする <i class="fa-solid fa-arrow-right text-brand-water group-hover:translate-x-1.5 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- タイムテーブル -->
+            <div id="content-timetable" class="tab-content space-y-8">
+                <div class="flex justify-center gap-3">
+                    <button onclick="switchDay('day1')" id="day-btn-day1" class="px-5 py-2 rounded-full text-xs font-bold tracking-widest border border-brand-purple bg-brand-purple text-white transition-all">
+                        10/31 (土) - DAY 1
+                    </button>
+                    <button onclick="switchDay('day2')" id="day-btn-day2" class="px-5 py-2 rounded-full text-xs font-bold tracking-widest border border-slate-200 text-slate-600 hover:border-slate-300 transition-all">
+                        11/01 (日) - DAY 2
+                    </button>
+                </div>
+
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <div id="schedule-day1" class="day-schedule-wrapper space-y-4">
+                        <div class="grid grid-cols-12 gap-4 items-center bg-brand-lightBg p-5 rounded-2xl border border-slate-100 shadow-sm">
+                            <div class="col-span-3 text-left">
+                                <span class="text-xs font-bold text-brand-purple block uppercase">09:00 - 09:30</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-brand-purpleLight text-brand-purple font-semibold">ステージ</span>
+                            </div>
+                            <div class="col-span-6">
+                                <h4 class="font-bold text-slate-800 text-sm">オープニングセレモニー 宴の始まり</h4>
+                                <p class="text-slate-400 text-xs"><i class="fa-solid fa-location-dot mr-1"></i>体育館 メインステージ</p>
+                            </div>
+                            <div class="col-span-3 text-right">
+                                <span class="text-xs font-bold text-emerald-500"><i class="fa-solid fa-circle-check"></i> 予約不要</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-12 gap-4 items-center bg-brand-lightBg p-5 rounded-2xl border border-slate-100 shadow-sm">
+                            <div class="col-span-3 text-left">
+                                <span class="text-xs font-bold text-brand-water block uppercase">10:30 - 12:00</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-brand-waterLight text-brand-water font-semibold">特別講演</span>
+                            </div>
+                            <div class="col-span-6">
+                                <h4 class="font-bold text-slate-800 text-sm">未来技術トークセッション「妖怪をAIで可視化する」</h4>
+                                <p class="text-slate-400 text-xs"><i class="fa-solid fa-location-dot mr-1"></i>A棟 1F 視聴覚室</p>
+                            </div>
+                            <div class="col-span-3 text-right">
+                                <span class="text-xs font-bold text-amber-500"><i class="fa-regular fa-calendar-check"></i> 予約推奨</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="schedule-day2" class="day-schedule-wrapper space-y-4 hidden">
+                        <div class="grid grid-cols-12 gap-4 items-center bg-brand-lightBg p-5 rounded-2xl border border-slate-100 shadow-sm">
+                            <div class="col-span-3 text-left">
+                                <span class="text-xs font-bold text-brand-purple block uppercase">10:00 - 11:30</span>
+                                <span class="text-[10px] px-2 py-0.5 rounded bg-brand-purpleLight text-brand-purple font-semibold">ステージ</span>
+                            </div>
+                            <div class="col-span-6">
+                                <h4 class="font-bold text-slate-800 text-sm">高専技術アイデアコンテスト 本選発表会</h4>
+                                <p class="text-slate-400 text-xs"><i class="fa-solid fa-location-dot mr-1"></i>体育館 メインステージ</p>
+                            </div>
+                            <div class="col-span-3 text-right">
+                                <span class="text-xs font-bold text-emerald-500"><i class="fa-solid fa-circle-check"></i> 予約不要</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       フロアマップセクション
+       ========================================== -->
+    <section id="floor-map" class="py-24 bg-brand-lightBg border-t border-slate-100 relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto space-y-4 mb-14">
+                <div class="inline-flex items-center justify-center gap-1 px-3 py-1 rounded-full bg-brand-waterLight text-brand-water text-xs font-bold uppercase tracking-wider">
+                    <i class="fa-solid fa-map"></i> CAMPUS MAP
+                </div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">校内フロアマップ</h2>
+                <p class="text-slate-500 text-sm">屋台模擬店、ステージスケジュール、校舎内の配置をチェック！</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- 1. 模擬店・屋台マップ -->
+                <div class="p-8 bg-white rounded-2xl border border-slate-100 hover:border-amber-500/30 transition-all text-center space-y-4 group shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-500 shadow-sm mx-auto group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-store text-2xl"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="font-bold text-slate-800 text-lg">模擬店・屋台マップ</h3>
+                        <p class="text-slate-400 text-xs">校庭・ロータリーエリア</p>
+                    </div>
+                    <p class="text-slate-500 text-xs leading-relaxed">
+                        美味しいお祭りフードや、趣向を凝らしたネオン風お団子など、屋外模擬店が並ぶ賑やかなエリアのマップです。
+                    </p>
+                    <div class="pt-2">
+                        <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-50 hover:bg-amber-50 hover:text-amber-600 text-slate-700 font-bold text-xs transition-all border border-slate-100">
+                            屋台マップを開く <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 2. ステージマップ -->
+                <div class="p-8 bg-white rounded-2xl border border-slate-100 hover:border-brand-purple/30 transition-all text-center space-y-4 group shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-purpleLight flex items-center justify-center text-brand-purple shadow-sm mx-auto group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-guitar text-2xl"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="font-bold text-slate-800 text-lg">ステージマップ</h3>
+                        <p class="text-slate-400 text-xs">体育館 ＆ 校庭特設ステージ</p>
+                    </div>
+                    <p class="text-slate-500 text-xs leading-relaxed">
+                        オープニング、各種LIVE、ストリートダンスなどが開催されるメイン屋内・屋外ステージの場所と客席案内です。
+                    </p>
+                    <div class="pt-2">
+                        <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-50 hover:bg-brand-purpleLight hover:text-brand-purple text-slate-700 font-bold text-xs transition-all border border-slate-100">
+                            ステージ配置を見る <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 3. 校内案内マップ -->
+                <div class="p-8 bg-white rounded-2xl border border-slate-100 hover:border-brand-water/30 transition-all text-center space-y-4 group shadow-sm">
+                    <div class="w-14 h-14 rounded-2xl bg-brand-waterLight flex items-center justify-center text-brand-water shadow-sm mx-auto group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-regular fa-building text-2xl"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="font-bold text-slate-800 text-lg">校内案内マップ</h3>
+                        <p class="text-slate-400 text-xs">A棟各階・受付・休憩所</p>
+                    </div>
+                    <p class="text-slate-500 text-xs leading-relaxed">
+                        各クラスの体験型アトラクションや展示があるA棟内（1F〜4F）、および受付、トイレ、救護所の詳細マップです。
+                    </p>
+                    <div class="pt-2">
+                        <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-50 hover:bg-brand-waterLight hover:text-brand-water text-slate-700 font-bold text-xs transition-all border border-slate-100">
+                            校内マップを見る <i class="fa-solid fa-chevron-right text-[9px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center pt-12">
+                <a href="#" class="px-6 py-3 border border-slate-200 hover:border-slate-300 text-slate-700 bg-white rounded-full font-bold text-xs inline-flex items-center gap-2 transition-all shadow-sm">
+                    <i class="fa-solid fa-file-pdf text-rose-500"></i> 全体パンフレット(PDF)をダウンロードする
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       アクセス・注意事項 (ACCESS & PRECAUTIONS)
+       ========================================== -->
+    <section id="access" class="py-24 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-start">
+            <div class="lg:col-span-6 space-y-8">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-1.5 text-brand-water font-bold text-xs tracking-wider uppercase">
+                        <span class="w-4 h-0.5 bg-brand-water"></span> SCHOOL LOCATION
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">開催場所とアクセス</h2>
+                    <p class="text-slate-500 text-sm">最寄り駅から公共交通機関をご利用のうえ、ご来場をお願いいたします。</p>
+                </div>
+
+                <div class="bg-slate-50 rounded-2xl border border-slate-100 p-6 space-y-4 shadow-sm">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-school text-brand-water text-lg mt-0.5"></i>
+                        <div>
+                            <span class="block text-xs font-bold text-slate-400 uppercase tracking-widest">開催場所</span>
+                            <span class="font-bold text-slate-800">東京都立産業技術高等専門学校（本校）</span>
+                        </div>
+                    </div>
+                    <hr class="border-slate-100">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-train text-brand-purple text-lg mt-0.5"></i>
+                        <div>
+                            <span class="block text-xs font-bold text-slate-400 uppercase tracking-widest">公共交通機関アクセス</span>
+                            <p class="text-slate-600 text-sm leading-relaxed mt-1">
+                                ・〇〇線 「〇〇駅」 徒歩約10分<br>
+                                ・〇〇バス 「〇〇バス停」 下車 徒歩約3分
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative rounded-2xl overflow-hidden border border-slate-200 shadow-sm h-64 bg-slate-50 flex items-center justify-center text-center">
+                    <div class="px-6 space-y-3 relative z-10">
+                        <i class="fa-solid fa-map-location text-brand-purple text-3xl"></i>
+                        <h4 class="font-serif font-bold text-slate-800">東京都立産業技術高等専門学校</h4>
+                        <p class="text-xs text-slate-500">※当日は駐輪場・駐車場に限りがございます。極力、公共交通機関をご利用ください。</p>
+                        <a href="https://maps.google.com" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 text-white text-xs font-bold transition-all hover:bg-slate-800 shadow-md">
+                            Googleマップで開く <i class="fa-solid fa-square-arrow-up-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-8 bg-slate-50/50 rounded-3xl border border-slate-100 p-8 shadow-sm">
+                <div class="space-y-3">
+                    <div class="inline-flex items-center gap-1.5 text-brand-purple font-bold text-xs tracking-wider uppercase">
+                        <span class="w-4 h-0.5 bg-brand-purple"></span> IMPORTANT RULES
+                    </div>
+                    <h2 class="font-serif text-3xl font-bold text-slate-900">ご来場にあたっての注意事項</h2>
+                    <p class="text-slate-500 text-sm">皆様が快適に産技祭を楽しめるよう、ルールとマナーの厳守をお願い申し上げます。</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-full bg-white border border-slate-100 flex items-center justify-center text-slate-600 flex-shrink-0 shadow-sm">
+                            <i class="fa-solid fa-camera text-sm"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-slate-800 text-sm">写真・動画撮影のルール</h4>
+                            <p class="text-slate-500 text-xs leading-relaxed">
+                                校内での写真および動画撮影は原則可能ですが、生徒のプライバシー保護・個人情報保護のため、不要な顔の写り込みやSNS等へのアップロード時の加工・ぼかし処理にご配慮をお願いいたします。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="w-8 h-8 rounded-full bg-white border border-slate-100 flex items-center justify-center text-slate-600 flex-shrink-0 shadow-sm">
+                            <i class="fa-solid fa-utensils text-sm"></i>
+                        </div>
+                        <div class="space-y-1">
+                            <h4 class="font-bold text-slate-800 text-sm">ご飲食について</h4>
+                            <p class="text-slate-500 text-xs leading-relaxed">
+                                飲食模擬店で購入された商品を含め、ご飲食は指定された「校庭・ロータリーエリア」または「A棟 1F多目的ホール」内にてお願いいたします。歩きながらのご飲食はお控えください。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200/60">
+                    <a href="#" class="px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs inline-flex items-center gap-2 transition-all">
+                        よくある質問（FAQ）をもっと見る <i class="fa-solid fa-arrow-right text-brand-water"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       SPONSORS
+       ========================================== -->
+    <section class="py-16 bg-slate-50/50 border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-6 text-center space-y-8">
+            <div class="space-y-2">
+                <span class="text-xs font-bold text-slate-400 tracking-widest uppercase">SPONSORS</span>
+                <h3 class="font-serif text-xl font-bold text-slate-800">ご協賛企業・団体様</h3>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-8 opacity-60">
+                <div class="px-6 py-3 bg-white rounded-lg border border-slate-100 text-xs font-bold text-slate-400 shadow-sm">SPONSOR LOGO 01</div>
+                <div class="px-6 py-3 bg-white rounded-lg border border-slate-100 text-xs font-bold text-slate-400 shadow-sm">SPONSOR LOGO 02</div>
+            </div>
+            <div>
+                <a href="#" class="text-xs font-bold text-brand-purple hover:underline inline-flex items-center gap-1">
+                    協賛募集について・資料ダウンロード <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+       FOOTER
+       ========================================== -->
+    <footer class="bg-slate-950 text-slate-400 py-16 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12">
+            <div class="md:col-span-2 space-y-6">
+                <a href="#" class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-water to-brand-purple flex items-center justify-center text-white">
+                        <i class="fa-solid fa-ghost text-lg"></i>
+                    </div>
+                    <span class="font-serif font-black text-xl tracking-wider text-white">2026 産技祭</span>
+                </a>
+                <p class="text-xs text-slate-500 leading-relaxed max-w-sm">
+                    本Webサイトは、2026年度東京都立産業技術高等専門学校（本校）の文化祭「産技祭」公式Webサイトです。
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="font-bold text-white text-sm">コンテンツ</h4>
+                <ul class="space-y-2.5 text-xs">
+                    <li><a href="#about" class="hover:text-white transition-colors">About</a></li>
+                    <li><a href="#news" class="hover:text-white transition-colors">最新のお知らせ</a></li>
+                    <li><a href="#schedule" class="hover:text-white transition-colors">企画一覧</a></li>
+                    <li><a href="#floor-map" class="hover:text-white transition-colors">フロアマップ</a></li>
+                    <li><a href="#access" class="hover:text-white transition-colors">マップ・アクセス</a></li>
+                </ul>
+            </div>
+
+            <div class="space-y-4">
+                <h4 class="font-bold text-white text-sm">お問い合わせ・関連先</h4>
+                <ul class="space-y-2.5 text-xs">
+                    <li><a href="#" class="hover:text-white transition-colors inline-flex items-center gap-1"><i class="fa-regular fa-envelope"></i> お問い合わせ窓口</a></li>
+                </ul>
+                <div class="pt-2">
+                    <span class="block text-[10px] text-slate-600 font-bold uppercase tracking-wider">更新担当</span>
+                    <span class="text-xs text-slate-500">小澤、奥野、新山</span>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-slate-900 text-center text-[11px] text-slate-600">
+            <p>&copy; 2026 産技祭 実行委員会. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+       JAVASCRIPT
+       ========================================== -->
+    <script>
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+
+        menuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            bar1.classList.toggle('rotate-45');
+            bar1.classList.toggle('translate-y-2');
+            bar2.classList.toggle('opacity-0');
+            bar3.classList.toggle('-rotate-45');
+            bar3.classList.toggle('-translate-y-2');
+        });
+
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                bar1.classList.remove('rotate-45', 'translate-y-2');
+                bar2.classList.remove('opacity-0');
+                bar3.classList.remove('-rotate-45', '-translate-y-2');
+            });
+        });
+
+        function filterNews(category) {
+            const buttons = document.querySelectorAll('.news-filter-btn');
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-category') === category) {
+                    btn.classList.add('bg-slate-900', 'text-white');
+                } else {
+                    btn.classList.remove('bg-slate-900', 'text-white');
+                    btn.classList.add('bg-slate-100', 'text-slate-600');
+                }
+            });
+
+            const cards = document.querySelectorAll('.news-card');
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+
+        function switchMainTab(target) {
+            const btnEvents = document.getElementById('tab-btn-events');
+            const btnTimetable = document.getElementById('tab-btn-timetable');
+            const contentEvents = document.getElementById('content-events');
+            const contentTimetable = document.getElementById('content-timetable');
+
+            if (target === 'events') {
+                btnEvents.className = "px-6 py-2.5 rounded-full text-xs font-bold tracking-wider transition-all bg-white text-slate-800 shadow-sm";
+                btnTimetable.className = "px-6 py-2.5 rounded-full text-xs font-bold tracking-wider transition-all text-slate-600 hover:text-slate-800";
+                contentEvents.classList.add('active');
+                contentTimetable.classList.remove('active');
+            } else if (target === 'timetable') {
+                btnTimetable.className = "px-6 py-2.5 rounded-full text-xs font-bold tracking-wider transition-all bg-white text-slate-800 shadow-sm";
+                btnEvents.className = "px-6 py-2.5 rounded-full text-xs font-bold tracking-wider transition-all text-slate-600 hover:text-slate-800";
+                contentTimetable.classList.add('active');
+                contentEvents.classList.remove('active');
+            }
+        }
+
+        function switchDay(day) {
+            const btnDay1 = document.getElementById('day-btn-day1');
+            const btnDay2 = document.getElementById('day-btn-day2');
+            const schDay1 = document.getElementById('schedule-day1');
+            const schDay2 = document.getElementById('schedule-day2');
+
+            if (day === 'day1') {
+                btnDay1.className = "px-5 py-2 rounded-full text-xs font-bold tracking-widest border border-brand-purple bg-brand-purple text-white transition-all";
+                btnDay2.className = "px-5 py-2 rounded-full text-xs font-bold tracking-widest border border-slate-200 text-slate-600 hover:border-slate-300 transition-all";
+                schDay1.classList.remove('hidden');
+                schDay2.classList.add('hidden');
+            } else if (day === 'day2') {
+                btnDay2.className = "px-5 py-2 rounded-full text-xs font-bold tracking-widest border border-brand-purple bg-brand-purple text-white transition-all";
+                btnDay1.className = "px-5 py-2 rounded-full text-xs font-bold tracking-widest border border-slate-200 text-slate-600 hover:border-slate-300 transition-all";
+                schDay2.classList.remove('hidden');
+                schDay1.classList.add('hidden');
+            }
+        }
+
+        const countdownTarget = new Date("2026-10-31T09:00:00").getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const difference = countdownTarget - now;
+
+            if (difference < 0) {
+                document.getElementById('days').innerText = "00";
+                document.getElementById('hours').innerText = "00";
+                document.getElementById('minutes').innerText = "00";
+                document.getElementById('seconds').innerText = "00";
+                return;
+            }
+
+            const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>
